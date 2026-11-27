@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, Route, Routes } from 'react-router-dom';
 
+import { getExternalUrlConfig } from '../config/externalUrls';
 import { OpenInvoicesPage } from '../features/invoices/OpenInvoicesPage';
 import type { AccountId, BillingAccount } from '../types/billing';
 
@@ -11,12 +12,13 @@ export const accounts: BillingAccount[] = [
 
 export function App() {
   const [accountId, setAccountId] = useState<AccountId>('account-power');
+  const { maxPortalUrl } = getExternalUrlConfig();
 
   return (
     <div className="app">
       <header className="shell-header">
         <div className="shell-header__inner">
-          <a className="brand" href="/" aria-label="Back to maX Portal">
+          <a className="brand" href={maxPortalUrl} aria-label="Back to maX Portal">
             <span className="brand__max">maX</span>
             <span className="brand__divider" aria-hidden="true" />
             <span>Billing Portal</span>
@@ -36,7 +38,7 @@ export function App() {
               ))}
             </select>
           </div>
-          <a className="back-link" href="/">
+          <a className="back-link" href={maxPortalUrl}>
             Back to maX Portal
           </a>
         </div>

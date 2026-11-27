@@ -1,6 +1,8 @@
-# Billing Portal micro-frontend POC
+# Billing Portal POC
 
-This is an independently runnable React/Vite proof of concept for the Billing Portal Open Invoices experience. It demonstrates a genuine application boundary: the POC owns its package, entry point, router, Redux store, RTK Query API layer, styles, tests, build, and documentation. It neither imports from nor requires the maX Portal application.
+This is an independently runnable React/Vite proof of concept for the Billing Portal Open Invoices experience. Billing Portal and maX Portal are separate Git repositories and applications. This repository owns its package, entry point, router, Redux store, RTK Query API layer, styles, tests, build, and documentation.
+
+The applications share no source, packages, build output, stores, routers, or dependencies. Billing Portal can run as a standalone application and also exposes a versioned runtime mount contract for maX Portal's `/invoices/open` route.
 
 All accounts, invoices, and service behavior are synthetic. The app makes no network requests and requires no authentication, backend, payment provider, DNS, or production infrastructure.
 
@@ -26,6 +28,33 @@ npm run preview   # serve the production build on port 4174
 ```
 
 Vite's history fallback supports direct loads and refreshes of `/invoices/open` in development and preview.
+
+## Local integration with maX Portal
+
+Start each application separately in its own repository and terminal:
+
+```sh
+# Billing Portal repository
+npm install
+npm run dev
+```
+
+```sh
+# maX Portal repository
+npm run dev
+```
+
+By default, maX Portal runs at <http://localhost:3000/invoices> and Billing Portal runs at <http://localhost:4174/invoices/open>. Selecting the maX Portal **Invoices** tab opens `/invoices/open` inside maX, which loads `http://localhost:4174/assets/remoteEntry.js`, requests `./mount`, and mounts the remote Open Invoices content. Billing Portal remains independently available at its standalone URL.
+
+The remote contract version is `1`. It creates an isolated React root and Redux store, receives account, locale, search, and brand context from maX, and returns `update()` and `unmount()` lifecycle methods.
+
+Copy `.env.example` to `.env.local` to override the standalone application's maX Portal return destination:
+
+```sh
+VITE_MAX_PORTAL_URL=http://localhost:3000/invoices
+```
+
+`VITE_MAX_PORTAL_URL` is a public build-time Vite setting and must be an absolute URL. Its local fallback is `http://localhost:3000/invoices`.
 
 ## Routes and scenarios
 
@@ -58,7 +87,7 @@ To integrate the Java WebFlux Billing API, implement `BillingApi` with an HTTP c
 
 ## Non-goals
 
-This POC intentionally does not implement payments, disputes, notes, invoice/POD downloads, exports, order details, host-application navigation integration, analytics, or translations. The selection summary explicitly identifies payments as unavailable rather than presenting a no-op control.
+This POC intentionally does not implement payments, disputes, notes, invoice/POD downloads, exports, order details, analytics, or translations. The selection summary explicitly identifies payments as unavailable rather than presenting a no-op control.
 
 ## Future production work
 
