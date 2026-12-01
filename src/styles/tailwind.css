@@ -1,0 +1,334 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+* {
+  font-family: 'Helvetica Neue LT Pro', sans-serif !important;
+}
+
+/* Helvetica Neue LT Pro and Ivy Mode files are not in this repo yet.
+   The browser falls back to the next family in the stack until they are added. */
+@font-face {
+  font-family: 'Helvetica Neue LT Pro';
+  src: url('../assets/fonts/HelveticaNeueLTProLt.otf') format('opentype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+
+  ascent-override: 85%;
+  descent-override: 15%;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue LT Pro';
+  src: url('../assets/fonts/HelveticaNeueLTProLtIt.otf') format('opentype');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+  ascent-override: 85%;
+  descent-override: 15%;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue LT Pro';
+  src: url('../assets/fonts/HelveticaNeueLTProLt.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 85%;
+  descent-override: 15%;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue LT Pro';
+  src: url('../assets/fonts/HelveticaNeueLTProLtIt.otf') format('opentype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+  ascent-override: 85%;
+  descent-override: 15%;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue LT Pro';
+  src: url('../assets/fonts/HelveticaNeueLTProRoman.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue LT Pro';
+  src: url('../assets/fonts/HelveticaNeueLTProRomanIt.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue LT Pro';
+  src: url('../assets/fonts/HelveticaNeueLTProMd.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 85%;
+  descent-override: 15%;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue LT Pro';
+  src: url('../assets/fonts/HelveticaNeueLTProMdIt.otf') format('opentype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+  ascent-override: 85%;
+  descent-override: 15%;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue LT Pro';
+  src: url('../assets/fonts/HelveticaNeueLTProBd.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  ascent-override: 80%;
+  descent-override: 20%;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue LT Pro';
+  src: url('../assets/fonts/HelveticaNeueLTProBdIt.otf') format('opentype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  ascent-override: 80%;
+  descent-override: 20%;
+}
+
+@font-face {
+  font-family: 'Ivy Mode';
+  src: url('../assets/fonts/IvyMode-Thin.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ivy Mode';
+  src: url('../assets/fonts/IvyMode-ThinItalic.ttf') format('truetype');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ivy Mode';
+  src: url('../assets/fonts/IvyMode-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ivy Mode';
+  src: url('../assets/fonts/IvyMode-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ivy Mode';
+  src: url('../assets/fonts/IvyMode-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ivy Mode';
+  src: url('../assets/fonts/IvyMode-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ivy Mode';
+  src: url('../assets/fonts/IvyMode-SemiBold.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ivy Mode';
+  src: url('../assets/fonts/IvyMode-SemiBoldItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ivy Mode';
+  src: url('../assets/fonts/IvyMode-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Ivy Mode';
+  src: url('../assets/fonts/IvyMode-BoldIt\.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+font[face='Ivy Mode, sans-serif'] {
+  font-family: 'Ivy Mode', sans-serif !important;
+}
+
+/* Utility to force Ivy Mode font where needed (e.g., bathroom brand) */
+.font-ivy {
+  font-family: 'Ivy Mode', serif !important;
+}
+
+body {
+  background: #f2f5f7 !important;
+  padding-right: 0 !important;
+}
+html {
+  padding-right: 0 !important;
+  scrollbar-gutter: stable;
+}
+@media print {
+  body {
+    background-color: #ffffff !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
+
+/* Google Maps InfoWindow - disable default X icon */
+.gm-ui-hover-effect {
+  display: none !important;
+}
+
+.toast-error-correlation-id {
+  font-size: small;
+  color: grey;
+}
+
+@layer utilities {
+  .scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 20px;
+  }
+
+  .scrollbar::-webkit-scrollbar-track {
+    border-radius: 100vh;
+    background: none;
+  }
+
+  .scrollbar::-webkit-scrollbar-thumb {
+    background: lightgrey;
+    border-radius: 100vh;
+  }
+
+  .scrollbar::-webkit-scrollbar-thumb:hover {
+    background: grey;
+  }
+
+  /* Proof of Delivery scrollbar styles */
+
+  .pod-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 20px;
+  }
+
+  .pod-scrollbar::-webkit-scrollbar-track {
+    border-radius: 100vh;
+    background: none;
+    margin: 5px;
+  }
+
+  .pod-scrollbar::-webkit-scrollbar-thumb {
+    background: lightgrey;
+    border-radius: 100vh;
+  }
+
+  .pod-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: grey;
+  }
+
+  /* X axis scrollbar */
+
+  .scrollbar-x::-webkit-scrollbar {
+    width: 20px;
+    height: 8px;
+  }
+
+  .scrollbar-x::-webkit-scrollbar-track {
+    border-radius: 100vw;
+    background: none;
+    margin: 5px;
+  }
+
+  .scrollbar-x::-webkit-scrollbar-thumb {
+    background: lightgrey;
+    border-radius: 100vw;
+  }
+
+  .scrollbar-x::-webkit-scrollbar-thumb:hover {
+    background: grey;
+  }
+
+  /* X axis scrollbar - thin */
+
+  .scrollbar-x-thin::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .scrollbar-x-thin::-webkit-scrollbar-track {
+    border-radius: 100vw;
+    background: none;
+    margin: 5px;
+  }
+
+  .scrollbar-x-thin::-webkit-scrollbar-thumb {
+    background: lightgrey;
+    border-radius: 100vw;
+  }
+
+  .scrollbar-x-thin::-webkit-scrollbar-thumb:hover {
+    background: grey;
+  }
+}
+
+@media (max-width: 640px) {
+  .builder-column {
+    height: 350px;
+  }
+}
+
+.hide-scrollbar {
+  scrollbar-width: none;
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Contentful rich text: ensure headings are normal weight (not bold) */
+.cf-richtext h1,
+.cf-richtext h2,
+.cf-richtext h3,
+.cf-richtext h4,
+.cf-richtext h5,
+.cf-richtext h6 {
+  font-weight: 400 !important;
+}
+
+#guest-embedded-card-number iframe,
+#guest-embedded-expiry-date iframe,
+#guest-embedded-cvv iframe {
+  width: 100% !important;
+  height: 28px !important;
+  border: 0 !important;
+  display: block !important;
+}

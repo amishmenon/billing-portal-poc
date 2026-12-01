@@ -5,7 +5,14 @@ import { BrowserRouter } from 'react-router-dom';
 
 import { App } from './app/App';
 import { createAppStore } from './app/store';
+import { t } from './locales';
+import './styles/tailwind.css';
 import './styles/app.css';
+
+// English copy is applied after load. index.html keeps the same English
+// title and description as a fallback before JavaScript runs.
+document.title = t('document.title');
+document.querySelector('meta[name="description"]')?.setAttribute('content', t('document.description'));
 
 const store = createAppStore();
 

@@ -6,6 +6,12 @@ The applications share no source, packages, build output, stores, routers, or de
 
 All accounts, invoices, and service behavior are synthetic. The app makes no network requests and requires no authentication, backend, payment provider, DNS, or production infrastructure.
 
+## Documentation
+
+- [Contributing](CONTRIBUTING.md) — branches, commits, and local checks
+- [Technologies](TECNOLOGIAS.md) — stack, scripts, and the remote mount
+- [Creating components](docs/creating-components.md) — where a new component goes
+
 ## Run locally
 
 Prerequisite: a current Node.js LTS release with npm.
@@ -87,7 +93,7 @@ To integrate the Java WebFlux Billing API, implement `BillingApi` with an HTTP c
 
 ## Non-goals
 
-This POC intentionally does not implement payments, disputes, notes, invoice/POD downloads, exports, order details, analytics, or translations. The selection summary explicitly identifies payments as unavailable rather than presenting a no-op control.
+This app does not implement payments, disputes, notes, invoice/POD downloads, exports, order details, or analytics. UI copy lives in English and Spanish dictionaries; English stays active until the host locale selects the language. The selection summary says payments are unavailable rather than presenting a no-op control.
 
 ## Future production work
 
