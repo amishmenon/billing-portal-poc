@@ -4,6 +4,8 @@ import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router-dom';
 
 import { createAppStore } from '../app/store';
+import { PortalSession } from '../app/portal/PortalSession';
+import { billingBasename } from '../app/portal/money';
 import Routes from '../Routes';
 import appCss from '../styles/app.css?inline';
 import tailwindCss from '../styles/tailwind.css?inline';
@@ -80,8 +82,10 @@ export const mount = (container: HTMLElement, initialOptions: BillingPortalMount
     root?.render(
       <RemoteErrorBoundary onError={options.onError}>
         <Provider store={store}>
-          <BrowserRouter>
-            <Routes accountId={resolveSyntheticAccount(options.account.id)} onSearchChange={options.onSearchChange} />
+          <BrowserRouter basename={billingBasename()}>
+            <PortalSession>
+              <Routes accountId={resolveSyntheticAccount(options.account.id)} onSearchChange={options.onSearchChange} />
+            </PortalSession>
           </BrowserRouter>
         </Provider>
       </RemoteErrorBoundary>

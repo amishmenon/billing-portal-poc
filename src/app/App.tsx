@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import AppShell from 'src/app/layout/AppShell';
+import { PortalSession } from 'src/app/portal/PortalSession';
 import Routes from 'src/Routes';
 import type { AccountId } from 'src/types/billing';
 
@@ -9,7 +10,9 @@ export function App() {
 
   return (
     <AppShell accountId={accountId} onAccountChange={setAccountId}>
-      <Routes accountId={accountId} />
+      <PortalSession>
+        <Routes accountId={accountId} />
+      </PortalSession>
     </AppShell>
   );
 }

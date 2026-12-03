@@ -1,4 +1,5 @@
 import type { AgingCode, InvoiceStatusCode } from '../types/billing';
+import type { PortalCopy } from './portalEn';
 
 export type Messages = {
   document: {
@@ -70,6 +71,7 @@ export type Messages = {
     selectedBalance: string;
     paymentsUnavailable: string;
   };
+  portal: PortalCopy;
 };
 
 export type MessagePath = {

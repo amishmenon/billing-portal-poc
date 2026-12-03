@@ -29,7 +29,7 @@ describe('Billing Portal remote entry', () => {
     });
 
     await waitFor(() => {
-      expect(container.shadowRoot?.textContent).toContain('Open Invoices');
+      expect(container.shadowRoot?.textContent).toContain('POWER PLUMBING INC');
     });
     expect(remote.contractVersion).toBe(1);
     expect(container.style.getPropertyValue('--billing-color-primary')).toBe('#007fab');

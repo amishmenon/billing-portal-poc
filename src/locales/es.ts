@@ -1,3 +1,4 @@
+import { portalEs } from './portalEs';
 import type { Messages } from './types';
 
 export const es = {
@@ -79,5 +80,6 @@ export const es = {
     invoicesSelected: '{{count}} facturas seleccionadas',
     selectedBalance: 'Saldo seleccionado',
     paymentsUnavailable: 'Los pagos no están disponibles en este POC.'
-  }
+  },
+  portal: portalEs
 } satisfies Messages;

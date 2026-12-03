@@ -1,3 +1,4 @@
+import { portalEn } from './portalEn';
 import type { Messages } from './types';
 
 export const en = {
@@ -79,5 +80,6 @@ export const en = {
     invoicesSelected: '{{count}} invoices selected',
     selectedBalance: 'Selected balance',
     paymentsUnavailable: 'Payments are unavailable in this POC.'
-  }
+  },
+  portal: portalEn
 } satisfies Messages;
