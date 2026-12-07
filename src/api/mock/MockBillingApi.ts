@@ -6,20 +6,12 @@ const AS_OF = '2026-08-18T15:30:00.000Z';
 const delay = (milliseconds: number) => new Promise((resolve) => window.setTimeout(resolve, milliseconds));
 
 const searchableText = (invoice: Invoice) =>
-  [
-    invoice.invoiceNumber,
-    invoice.poNumber,
-    invoice.salesOrder,
-    invoice.job,
-    invoice.shipTo
-  ]
+  [invoice.invoiceNumber, invoice.poNumber, invoice.salesOrder, invoice.job, invoice.shipTo]
     .join(' ')
     .toLocaleLowerCase();
 
 const compare = (left: string | number, right: string | number) =>
-  typeof left === 'number' && typeof right === 'number'
-    ? left - right
-    : String(left).localeCompare(String(right));
+  typeof left === 'number' && typeof right === 'number' ? left - right : String(left).localeCompare(String(right));
 
 export class MockBillingApi implements BillingApi {
   async listInvoices(request: InvoiceListRequest): Promise<InvoiceListResponse> {

@@ -3,8 +3,8 @@ import userEvent from '@testing-library/user-event';
 import { Provider } from 'react-redux';
 import { BrowserRouter } from 'react-router-dom';
 
-import { App } from '../../app/App';
-import { createAppStore } from '../../app/store';
+import { App } from 'src/app/App';
+import { createAppStore } from 'src/app/store';
 
 const renderAt = (path: string) => {
   window.history.replaceState({}, '', path);
